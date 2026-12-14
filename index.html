@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>NOVA Gaming Optimizer</title>
+<style>
+:root{--bg:#090d18;--panel:#111a2b;--panel2:#0d1524;--line:#24334c;--txt:#edf4ff;--muted:#91a2bc;--cyan:#4de1e8;--blue:#638cff;--green:#4bd69a;--amber:#ffc66d;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#1a3155 0,transparent 42%),var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#17243a;color:var(--txt)}button.primary{background:linear-gradient(100deg,#247d9d,#455ed0);border:0;font-weight:700}button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#06101c;font-weight:900;font-size:21px;box-shadow:0 0 28px #4de1e833}.brand h1{font-size:20px;letter-spacing:1.5px;margin:0}.brand small{color:var(--muted)}.status{font-size:12px;color:var(--green);border:1px solid #28644f;padding:5px 9px;border-radius:30px}
+.hero{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#14253b,#10182a 60%,#151c38);margin-bottom:18px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}.hero h2{font-size:clamp(25px,5vw,39px);line-height:1.1;margin:8px 0}.hero p{color:var(--muted);max-width:720px;margin:8px 0 18px}.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{font-size:12px;padding:5px 9px;border:1px solid #344760;border-radius:20px;color:#c4d5eb}
+.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:12px;margin-bottom:8px}.tab{white-space:nowrap}.tab.active{border-color:var(--cyan);color:var(--cyan);background:#12303b}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{grid-column:span 6;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.card.full{grid-column:1/-1}.card.third{grid-column:span 4}.card h3{margin:0 0 4px;font-size:17px}.sub{color:var(--muted);font-size:13px;margin:0 0 15px}.metric{font-size:32px;font-weight:800;letter-spacing:-1px}.metric small{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;background:#0a1220;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--txt)}input[type=range]{padding:0;accent-color:var(--cyan)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.note{font-size:12px;color:var(--muted);border-left:2px solid var(--amber);padding:8px 10px;background:#171b26;border-radius:0 8px 8px 0;margin-top:12px}.good{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.bars{display:flex;align-items:end;gap:5px;height:92px;margin-top:14px;border-bottom:1px solid var(--line);padding:0 2px}.bar{flex:1;min-width:3px;background:linear-gradient(var(--cyan),#4565bd);border-radius:4px 4px 0 0;opacity:.85}.log{max-height:150px;overflow:auto;font:12px ui-monospace,monospace;color:#b9c9df;background:#080e19;border-radius:9px;padding:10px}.hidden{display:none!important}.pad{height:110px;border:1px dashed #49617e;border-radius:12px;display:grid;place-items:center;color:var(--muted);text-align:center}.key{display:inline-grid;place-items:center;min-width:36px;height:36px;padding:0 8px;border:1px solid #40516b;border-radius:8px;background:#0b1423;margin:3px;font-weight:700}.footer{color:var(--muted);font-size:12px;text-align:center;padding:24px 4px}
+@media(max-width:720px){.wrap{padding:14px}.card,.card.third{grid-column:1/-1}.top{align-items:flex-start}.hero{padding:19px}.metric{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">N</div><div><h1>NOVA <span style="color:var(--cyan)">OPTIMIZER</span></h1><small>Gaming performance lab · V1.0</small></div></div>
+ <div class="status">● LOCAL WEB APP</div>
+</header>
+<section class="hero">
+ <div class="eyebrow">PERFORMANCE • NETWORK • INPUT</div>
+ <h2>Make every millisecond count.</h2>
+ <p>Ein eigenes Diagnose-Dashboard für PS4, PC und iPhone. Erfasse Messwerte, teste Eingaben und vergleiche Änderungen – ohne falsche Versprechen oder dubiose Tweaks.</p>
+ <div class="pills"><span class="pill">PS4-Analyse</span><span class="pill">PC-Analyse</span><span class="pill">iPhone-kompatibel</span><span class="pill">Kostenlos</span></div>
+</section>
+<nav class="tabs">
+ <button class="tab active" data-tab="overview">Übersicht</button><button class="tab" data-tab="network">Network Lab</button><button class="tab" data-tab="controller">Controller Lab</button><button class="tab" data-tab="latency">Latency Lab</button><button class="tab" data-tab="tweaks">Tweak Center</button>
+</nav>
+<main>
+<section id="overview" class="view">
+ <div class="grid">
+  <article class="card third"><div class="sub">NETZWERK · LETZTER MANUELLER WERT</div><div class="metric" id="ovPing">— <small>ms</small></div><div class="sub">Noch keine Messung gespeichert</div></article>
+  <article class="card third"><div class="sub">CONTROLLER</div><div class="metric" id="ovPad">Nicht geprüft</div><div class="sub">Browser-Erkennung nicht gleich PS4-Kalibrierung</div></article>
+  <article class="card third"><div class="sub">PLATTFORM</div><div class="metric" id="ovPlatform">iPhone / Web</div><div class="sub">Automatisch erkannt, soweit möglich</div></article>
+  <article class="card full"><h3>Dein NOVA-Workflow</h3><p class="sub">1. Ausgangswerte erfassen · 2. Nur eine Änderung auf einmal durchführen · 3. Erneut messen · 4. Ergebnisse vergleichen.</p><div class="note">NOVA läuft im Browser. Es kann keine PS4-internen FPS, Fortnite-Pingwerte oder Controller-Firmware direkt auslesen. Trage PS4-Messwerte manuell ein.</div></article>
+ </div>
+</section>
+<section id="network" class="view hidden">
+ <div class="grid">
+  <article class="card">
+   <h3>Network Lab</h3><p class="sub">Ping-Protokoll und Stabilitätsanalyse</p>
+   <div class="field"><label>Plattform</label><select id="netPlatform"><option>PS4 (Wert aus Fortnite ablesen)</option><option>PC</option><option>iPhone</option></select></div>
+   <div class="field"><label>Ping in Millisekunden</label><input id="pingInput" type="number" min="0" max="2000" placeholder="z. B. 42"></div>
+   <div class="field"><label>Messnotiz (optional)</label><input id="pingNote" placeholder="z. B. WLAN, Kreativmodus"></div>
+   <div class="actions"><button class="primary" id="addPing">Messwert speichern</button><button id="clearPing">Verlauf löschen</button></div>
+  </article>
+  <article class="card">
+   <h3>Stabilitätswerte</h3><p class="sub">Aus deinen gespeicherten Messungen berechnet</p>
+   <div class="row"><span class="sub">Durchschnitt</span><strong id="avg">—</strong></div>
+   <div class="row"><span class="sub">Niedrigster / höchster</span><strong id="range">—</strong></div>
+   <div class="row"><span class="sub">Jitter (Spannweite*)</span><strong id="jitter">—</strong></div>
+   <div class="note">*Hier wird max. minus min. angezeigt – eine einfache Spannweite, kein statistisch standardisierter Jitterwert.</div>
+  </article>
+  <article class="card full"><h3>Ping-Verlauf</h3><div id="bars" class="bars"><span class="sub">Noch keine Messwerte</span></div><div id="pingLog" class="log" style="margin-top:12px">Warte auf erste Messung …</div></article>
+  <article class="card full"><h3>PC / iPhone: Browser-Verbindungstest</h3><p class="sub">Misst die Antwortzeit einer öffentlichen Testadresse über HTTPS. Das ist NICHT dein Fortnite-Server-Ping.</p><div class="row"><div><div class="metric" id="webPing">— <small>ms</small></div><div class="sub" id="webStatus">Noch nicht getestet</div></div><button class="primary" id="webTest">HTTPS-Test starten</button></div><div class="note">Der Test hängt von Internetverbindung, Browser, Zielserver und Caching ab. Auf der PS4 wird er in dieser Website nicht als Fortnite-Pingmessung verwendet.</div></article>
+ </div>
+</section>
+<section id="controller" class="view hidden">
+ <div class="grid">
+  <article class="card">
+   <h3>Controller Lab</h3><p class="sub">Erkennung über die Browser Gamepad API – falls Gerät und Browser sie freigeben.</p>
+   <div class="pad" id="padStatus">Verbinde einen Controller mit diesem Gerät und drücke eine Taste.<br>Ein mit PS4 gekoppelter Controller wird nicht automatisch vom iPhone-Browser auslesbar.</div>
+   <div class="actions"><button class="primary" id="scanPad">Controller prüfen</button></div>
+   <div id="padDetails" class="log" style="margin-top:12px">Noch keine Controller-Daten.</div>
+  </article>
+  <article class="card">
+   <h3>Stick-Beobachtung</h3><p class="sub">Wenn der Browser Achsenwerte liefert, zeigen wir sie hier. Das ist kein Firmware-Kalibrierwerkzeug.</p>
+   <div class="row"><span>Linker Stick X / Y</span><strong id="leftAxis">—</strong></div><div class="row"><span>Rechter Stick X / Y</span><strong id="rightAxis">—</strong></div>
+   <div class="note">Die Gamepad API funktioniert nur, wenn der Controller mit genau dem Gerät verbunden ist, auf dem diese Website geöffnet ist. Sie kann keine Einstellungen auf den PS4-Controller schreiben.</div>
+  </article>
+  <article class="card full"><h3>Manueller Drift-Test für PS4</h3><p class="sub">In Fortnite im Kreativmodus testen: Controller auf eine ebene Fläche legen, Sticks nicht berühren und beobachten, ob Figur oder Kamera von selbst wandern.</p>
+   <div class="field"><label>Linker Stick</label><select id="leftDrift"><option value="unknown">Noch nicht getestet</option><option value="no">Kein Drift beobachtet</option><option value="yes">Drift beobachtet</option></select></div>
+   <div class="field"><label>Rechter Stick</label><select id="rightDrift"><option value="unknown">Noch nicht getestet</option><option value="no">Kein Drift beobachtet</option><option value="yes">Drift beobachtet</option></select></div>
+   <button id="driftSave" class="primary">Test speichern</button><p id="driftResult" class="sub"></p>
+  </article>
+ </div>
+</section>
+<section id="latency" class="view hidden">
+ <div class="grid">
+  <article class="card">
+   <h3>Latency Lab</h3><p class="sub">Ein einfacher Reaktionstest auf diesem Gerät. Er misst deine Reaktion plus Display- und Browser-Verzögerung – nicht die Controller-zu-PS4-Latenz.</p>
+   <div class="pad" id="reactionPad">Drücke „Test starten“ und tippe erst, wenn die Fläche grün wird.</div>
+   <div class="actions"><button class="primary" id="reactionStart">Test starten</button><button id="reactionReset">Zurücksetzen</button></div>
+   <div class="metric" id="reactionResult">— <small>ms</small></div><div class="sub" id="reactionHint">Noch kein Test durchgeführt</div>
+  </article>
+  <article class="card">
+   <h3>Vorher / Nachher</h3><p class="sub">Vergleiche zwei gemessene Werte derselben Art.</p>
+   <div class="field"><label>Vorher (ms)</label><input id="before" type="number" min="0" placeholder="z. B. 55"></div>
+   <div class="field"><label>Nachher (ms)</label><input id="after" type="number" min="0" placeholder="z. B. 43"></div>
+   <button class="primary" id="compare">Vergleich berechnen</button><p id="compareResult" class="sub"></p>
+  </article>
+ </div>
+</section>
+<section id="tweaks" class="view hidden">
+ <div class="grid">
+  <article class="card full"><h3>Tweak Center</h3><p class="sub">Sichere, rückgängig machbare Schritte – keine „FPS-Booster“-Versprechen.</p>
+   <div class="field"><label>Deine Plattform</label><select id="tweakPlatform"><option>PS4 Original</option><option>Windows-PC</option><option>iPhone</option></select></div>
+   <div id="tweakList"></div>
+  </article>
+  <article class="card full"><h3>Grundregeln für einen fairen Test</h3><ul style="color:var(--muted);padding-left:20px"><li>Vorher und nachher möglichst gleiche Map, Tageszeit und Netzwerkbedingungen verwenden.</li><li>Immer nur eine Einstellung ändern.</li><li>Mehrere Messungen machen und Durchschnitt vergleichen.</li><li>Keine unbekannten „Debloat“-Skripte, Jailbreaks oder Firmware-Dateien installieren.</li></ul></article>
+ </div>
+</section>
+</main>
+<footer class="footer">NOVA Gaming Optimizer · V1.0 · Daten bleiben lokal in diesem Browser, solange der Browser-Speicher erhalten bleibt.<br>Kein offizielles Epic-, PlayStation- oder HEXGAMING-Produkt.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==b.dataset.tab));}));
+let pings=JSON.parse(localStorage.getItem('novaPings')||'[]');
+function renderPings(){const vals=pings.map(x=>x.value);$('avg').textContent=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1)+' ms':'—';$('range').textContent=vals.length?Math.min(...vals)+' / '+Math.max(...vals)+' ms':'—';$('jitter').textContent=vals.length?(Math.max(...vals)-Math.min(...vals))+' ms':'—';$('ovPing').innerHTML=vals.length?vals[vals.length-1]+' <small>ms</small>':'— <small>ms</small>'; $('pingLog').textContent=pings.length?pings.slice().reverse().map(x=>`${x.value} ms · ${x.platform} · ${x.note||'ohne Notiz'} · ${x.time}`).join('\n'):'Warte auf erste Messung …';$('bars').innerHTML='';if(!vals.length){$('bars').textContent='Noch keine Messwerte';return}let max=Math.max(100,...vals);vals.slice(-30).forEach(v=>{let d=document.createElement('div');d.className='bar';d.style.height=Math.max(5,v/max*88)+'px';d.title=v+' ms';$('bars').append(d)});}
+$('addPing').onclick=()=>{let v=Number($('pingInput').value);if(!Number.isFinite(v)||v<0||v>2000){alert('Bitte einen gültigen Ping zwischen 0 und 2000 ms eingeben.');return}pings.push({value:v,platform:$('netPlatform').value,note:$('pingNote').value,time:new Date().toLocaleString('de-DE')});localStorage.setItem('novaPings',JSON.stringify(pings));$('pingInput').value='';$('pingNote').value='';renderPings()};
+$('clearPing').onclick=()=>{if(confirm('Alle gespeicherten Ping-Messungen löschen?')){pings=[];localStorage.removeItem('novaPings');renderPings()}};
+$('webTest').onclick=async()=>{let b=$('webTest');b.disabled=true;$('webStatus').textContent='Teste HTTPS-Antwortzeit …';try{let t=performance.now();await fetch('https://www.cloudflare.com/cdn-cgi/trace?nova='+Math.random(),{mode:'cors',cache:'no-store'});let ms=Math.round(performance.now()-t);$('webPing').innerHTML=ms+' <small>ms</small>';$('webStatus').textContent='HTTPS-Antwortzeit erfolgreich gemessen.'}catch(e){$('webStatus').textContent='Test nicht möglich – Verbindung oder Browser blockiert die Anfrage.'}finally{b.disabled=false}};
+$('ovPlatform').textContent=/iPhone|iPad|iPod/i.test(navigator.userAgent)?'iPhone / iPad':'PC / Web';
+let gp=null,raf=null;
+function pollPad(){let pads=navigator.getGamepads?navigator.getGamepads():[];gp=Array.from(pads).find(x=>x);if(gp){$('ovPad').textContent='Erkannt';$('padStatus').textContent='Controller erkannt: '+gp.id;$('padDetails').textContent=`Name: ${gp.id}\nButtons: ${gp.buttons.length}\nAchsen: ${gp.axes.length}\nVerbunden: ${gp.connected}`;$('leftAxis').textContent=gp.axes.length>=2?gp.axes[0].toFixed(2)+' / '+gp.axes[1].toFixed(2):'Nicht verfügbar';$('rightAxis').textContent=gp.axes.length>=4?gp.axes[2].toFixed(2)+' / '+gp.axes[3].toFixed(2):'Nicht verfügbar'}raf=requestAnimationFrame(pollPad)}
+$('scanPad').onclick=()=>{if(!navigator.getGamepads){$('padStatus').textContent='Dieser Browser unterstützt die Gamepad API nicht.';return}pollPad();setTimeout(()=>{if(!gp)$('padStatus').textContent='Kein Controller für diesen Browser erkannt. Verbinde ihn mit diesem Gerät und drücke eine Taste.'},700)};
+$('driftSave').onclick=()=>{let l=$('leftDrift').value,r=$('rightDrift').value;$('driftResult').textContent='Gespeichert: Links – '+(l==='yes'?'Drift beobachtet':l==='no'?'kein Drift beobachtet':'nicht getestet')+'; rechts – '+(r==='yes'?'Drift beobachtet':r==='no'?'kein Drift beobachtet':'nicht getestet')+'. Bei Drift Deadzone vorsichtig erhöhen oder Hersteller-Kalibrierung nutzen.'};
+let ready=false,startAt=0,timer=null,armed=false;
+$('reactionStart').onclick=()=>{if(armed)return;armed=true;ready=false;$('reactionPad').textContent='Warte auf Grün …';$('reactionPad').style.background='#263247';let delay=1500+Math.random()*3500;timer=setTimeout(()=>{ready=true;startAt=performance.now();$('reactionPad').textContent='JETZT TIPPEN!';$('reactionPad').style.background='#145a43'},delay)};
+$('reactionPad').onclick=()=>{if(!armed)return;if(!ready){clearTimeout(timer);armed=false;$('reactionPad').textContent='Zu früh! Starte erneut.';$('reactionPad').style.background='';$('reactionHint').textContent='Fehlversuch';return}let ms=Math.round(performance.now()-startAt);$('reactionResult').innerHTML=ms+' <small>ms</small>';$('reactionHint').textContent='Reaktion auf diesem Gerät gemessen; kein reiner Controller-Lag.';$('reactionPad').textContent='Test abgeschlossen';$('reactionPad').style.background='';armed=false;ready=false};
+$('reactionReset').onclick=()=>{clearTimeout(timer);armed=false;ready=false;$('reactionPad').textContent='Drücke „Test starten“ und tippe erst, wenn die Fläche grün wird.';$('reactionPad').style.background='';$('reactionResult').innerHTML='— <small>ms</small>';$('reactionHint').textContent='Noch kein Test durchgeführt'};
+$('compare').onclick=()=>{let a=Number($('before').value),b=Number($('after').value);if($('before').value===''||$('after').value===''||a<0||b<0){$('compareResult').textContent='Bitte beide gültigen Werte eingeben.';return}let d=a-b;$('compareResult').textContent=d>0?`Nachher ${d} ms niedriger (${(d/a*100).toFixed(1)} %).`:d<0?`Nachher ${Math.abs(d)} ms höher.`:'Keine Veränderung.'};
+const tweaks={
+'PS4 Original':[['TV-Spielmodus aktivieren','Game Mode am Fernseher einschalten; Bildverbesserer und Bewegungsinterpolation testweise deaktivieren.'],['Netzwerk vergleichen','Wenn möglich LAN testen. Danach mehrere Fortnite-Pingwerte unter gleichen Bedingungen notieren.'],['Controller-Verbindung vergleichen','USB und kabellos getrennt testen. Nicht jeder Controller überträgt im USB-Modus tatsächlich Daten per Kabel.'],['Lüftung prüfen','PS4 frei aufstellen und Lüftungsöffnungen nicht verdecken. Überhitzung kann Leistung beeinträchtigen.']],
+'Windows-PC':[['Game Mode prüfen','Windows-Spielemodus aktivieren und im Spiel testen.'],['Grafiktreiber aktuell halten','Nur offizielle GPU-Hersteller-Treiber verwenden. Vorher/Nachher FPS und Frame Times vergleichen.'],['Hintergrundlast reduzieren','Nicht benötigte Apps schließen; keine unbekannten Debloat-Skripte ausführen.'],['Netzwerk testen','LAN statt WLAN vergleichen und Ping/Jitter unter gleicher Last messen.']],
+'iPhone':[['WLAN-Signal prüfen','Näher am Router testen und 5-GHz-WLAN vergleichen, falls verfügbar.'],['Hintergrunddownloads pausieren','Während des Spiels große Uploads und Downloads im eigenen Netzwerk pausieren.'],['Bildschirmaufzeichnung vermeiden','Aufzeichnung und unnötige Hintergrundaktivitäten für einen Vergleich ausschalten.']]
+};
+function drawTweaks(){let arr=tweaks[$('tweakPlatform').value];$('tweakList').innerHTML=arr.map((x,i)=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>${i+1}. ${x[0]}</strong><div class="sub" style="margin:4px 0 0">${x[1]}</div></div>`).join('')}
+$('tweakPlatform').onchange=drawTweaks;drawTweaks();renderPings();
+</script>
+</body></html>
