@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>NOVA Controller Optimizer V3</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--panel2:#0c1423;--line:#263650;--text:#eef4ff;--muted:#91a2bc;--blue:#69a8ff;--cyan:#4ce0d0;--amber:#ffc66d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#19345d 0,transparent 55%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 16px;max-width:980px;margin:auto} .brand{font-size:12px;letter-spacing:4px;color:var(--cyan);font-weight:800}.hero{font-size:28px;font-weight:850;margin:7px 0 3px}.sub{color:var(--muted);font-size:13px}
+main{max-width:980px;margin:auto;padding:0 14px 40px}.tabs{display:flex;gap:8px;overflow:auto;padding:5px 0 14px}.tab{white-space:nowrap;border:1px solid var(--line);background:#101a2b;color:#b9c9e2;border-radius:12px;padding:11px 14px;font-weight:700}.tab.active{background:#18345b;border-color:#4b88d5;color:white}
+.panel{display:none;background:linear-gradient(145deg,#121d30,#0d1524);border:1px solid var(--line);border-radius:18px;padding:17px;margin:0 0 13px}.panel.active{display:block}.panel h2{font-size:18px;margin:0 0 6px}.desc{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}.card h3{margin:0 0 8px;font-size:15px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:11px 0}.value{color:var(--cyan);font-weight:800;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit}button.primary{background:linear-gradient(100deg,#2476d5,#1eafba);color:white;border:0;border-radius:11px;padding:12px 15px;font-weight:800}button.secondary,select{background:#17243a;color:var(--text);border:1px solid #344968;border-radius:10px;padding:10px 12px}button:active{transform:scale(.99)}
+input[type=range]{width:100%;accent-color:#58b7ff}select{width:100%}.control{margin:14px 0}.control label{display:flex;justify-content:space-between;gap:8px;font-weight:650;font-size:13px;margin-bottom:8px}
+.notice{border:1px solid #70562b;background:#2b2417;color:#ffe1a8;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;margin:12px 0}.info{border:1px solid #28536a;background:#102433;color:#bdeaff;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;margin:12px 0}
+.stat{font-size:25px;font-weight:850;margin:5px 0}.pill{display:inline-block;border:1px solid #31516c;border-radius:999px;padding:4px 8px;color:#a9d8ff;font-size:11px;font-weight:700}.stickbox{height:160px;background:radial-gradient(circle,#172b43 1px,transparent 2px);background-size:14px 14px;border:1px solid #30445e;border-radius:12px;position:relative;overflow:hidden}.stickbox:before,.stickbox:after{content:"";position:absolute;background:#344963}.stickbox:before{width:1px;height:100%;left:50%}.stickbox:after{height:1px;width:100%;top:50%}.dot{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--cyan);border:2px solid white;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.small{font-size:11px;color:var(--muted)}.status{margin-top:10px;color:var(--cyan);font-size:13px;min-height:18px}.keygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.key{padding:12px 4px;text-align:center;background:#18263b;border:1px solid #354c6c;border-radius:9px;color:#cbd9ee;font-size:12px}.key.on{background:#164a4b;border-color:#4ce0d0;color:white}
+footer{color:#71839e;text-align:center;font-size:11px;padding:18px}
+</style>
+</head>
+<body>
+<header><div class="brand">NOVA // PERFORMANCE LAB</div><div class="hero">Controller Optimizer <span style="color:var(--cyan)">V3</span></div><div class="sub">HEXGAMING NEW SPIKE · PS4 · Dashboard & lokale Profile</div></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="triggers">Trigger</button><button class="tab" data-tab="sticks">Stick Optimizer</button><button class="tab" data-tab="buttons">Button Lab</button><button class="tab" data-tab="analyzer">Input Analyzer</button><button class="tab" data-tab="profiles">Profile</button>
+</nav>
+<section id="triggers" class="panel active">
+<h2>Trigger Optimizer · L2 / R2</h2><p class="desc">Verwalte den mechanischen Trigger-Modus deines NEW SPIKE und halte deine bevorzugte Einstellung im NOVA-Profil fest.</p>
+<div class="grid">
+<div class="card"><h3>L2 · Linker Trigger</h3><div class="control"><label>Mechanische Einstellung</label><select id="l2"><option value="short">Short / kurzer Weg</option><option value="long">Long / voller Weg</option></select></div><div class="pill" id="l2pill">Profilwert: Short</div><p class="muted">Den tatsächlichen Weg stellst du am mechanischen Schalter des Controllers ein.</p></div>
+<div class="card"><h3>R2 · Rechter Trigger</h3><div class="control"><label>Mechanische Einstellung</label><select id="r2"><option value="short">Short / kurzer Weg</option><option value="long">Long / voller Weg</option></select></div><div class="pill" id="r2pill">Profilwert: Short</div><p class="muted">NOVA kann den Schalter nicht fernsteuern. Wähle hier den Modus, den du am Controller eingestellt hast.</p></div>
+</div>
+<div class="notice"><b>Wichtig:</b> Diese Auswahl dokumentiert deine mechanische Einstellung. Sie schaltet den Trigger nicht elektronisch um und verändert weder Druckkraft noch Auslösepunkt.</div>
+</section>
+<section id="sticks" class="panel">
+<h2>Stick Optimizer</h2><p class="desc">Stelle Werte für ein NOVA-Profil ein. Auf deinem Controller werden sie erst wirksam, wenn dessen Hardware eine passende Konfigurationsschnittstelle unterstützt. Eine solche Schnittstelle ist für dein Modell hier nicht nachgewiesen.</p>
+<div class="grid">
+<div class="card"><h3>Left Stick · Deadzone</h3><div class="control"><label>Profilwert <span class="value" id="ldv">8%</span></label><input id="ld" type="range" min="0" max="30" value="8"></div><div class="muted">Höherer Wert blendet kleine Stickbewegungen im Profil stärker aus.</div></div>
+<div class="card"><h3>Right Stick · Deadzone</h3><div class="control"><label>Profilwert <span class="value" id="rdv">8%</span></label><input id="rd" type="range" min="0" max="30" value="8"></div><div class="muted">Wird als gewünschter Profilwert gespeichert, nicht in den Controller geschrieben.</div></div>
+<div class="card"><h3>Response Curve</h3><div class="control"><label>Kurve</label><select id="curve"><option value="linear">Linear</option><option value="precision">Precision · fein am Anfang</option><option value="quick">Quick · schneller Anstieg</option></select></div><div class="muted">Profilvorgabe für Spiele, die eigene Stick-Kurven unterstützen.</div></div>
+<div class="card"><h3>Stick Live Monitor</h3><div class="grid"><div><div class="small">LEFT</div><div class="stickbox"><div class="dot" id="leftdot"></div></div><div class="small" id="leftval">X 0.00 · Y 0.00</div></div><div><div class="small">RIGHT</div><div class="stickbox"><div class="dot" id="rightdot"></div></div><div class="small" id="rightval">X 0.00 · Y 0.00</div></div></div><div class="actions"><button class="primary" id="connect">Controller verbinden / prüfen</button><button class="secondary" id="stop">Trennen</button></div><div class="status" id="gamepadstatus">Noch kein Gamepad erkannt.</div></div>
+</div>
+</section>
+<section id="buttons" class="panel">
+<h2>Button Lab</h2><p class="desc">Prüft, welche Eingaben dein iPhone-Browser über die Gamepad-Schnittstelle tatsächlich empfängt.</p>
+<div class="card"><div class="row"><b>Erkannte Tasten</b><span class="pill" id="buttoncount">0 aktiv</span></div><div class="keygrid" id="keys"></div><div class="status" id="buttonstatus">Verbinde zuerst den Controller und drücke eine Taste.</div></div>
+<div class="notice">Der Button Lab kann keine Tasten mechanisch leichter machen, keinen Druckweg verkürzen und keine Firmware programmieren. Er zeigt nur Eingaben an, die der Browser erhält.</div>
+</section>
+<section id="analyzer" class="panel">
+<h2>Input Analyzer</h2><p class="desc">Ein einfacher Live-Test für Gamepad-Eingaben. Er misst keine verlässliche Controller-zu-Konsole-Latenz und ersetzt keine Messhardware.</p>
+<div class="grid">
+<div class="card"><div class="small">GAMEPAD STATUS</div><div class="stat" id="connectedstat">OFFLINE</div><div class="muted">Verbindung im Browser</div></div>
+<div class="card"><div class="small">AKTIVE TASTEN</div><div class="stat" id="activestat">0</div><div class="muted">Momentan gedrückte Tasten</div></div>
+<div class="card"><div class="small">STICK ACHSEN</div><div class="stat" id="axisstat">0</div><div class="muted">Vom Browser gelieferte Achsen</div></div>
+</div>
+<div class="info">Auf iPhone/Safari kann die Gamepad-Schnittstelle eingeschränkt oder nicht verfügbar sein. Falls nichts erkannt wird, bedeutet das nicht automatisch, dass der Controller defekt ist.</div>
+</section>
+<section id="profiles" class="panel">
+<h2>Profile Manager</h2><p class="desc">Speichere deine gewünschten NOVA-Einstellungen lokal in diesem Browser.</p>
+<div class="grid">
+<div class="card"><h3>Aktuelles Profil</h3><div class="control"><label>Profilname</label><input id="profilename" value="Fortnite Competitive" style="width:100%;padding:11px;border-radius:10px;background:#17243a;border:1px solid #344968;color:white"></div><button class="primary" id="save">Profil speichern</button><div class="status" id="savestatus"></div></div>
+<div class="card"><h3>Gespeicherte Profile</h3><div id="profilelist" class="muted">Noch keine Profile gespeichert.</div><div class="actions"><button class="secondary" id="export">Profile exportieren</button><button class="secondary" id="reset">Werte zurücksetzen</button></div></div>
+</div>
+<div class="notice">Profile werden nur lokal in Safari gespeichert. Sie werden nicht automatisch auf die PS4, Fortnite oder den Controller übertragen.</div>
+</section>
+<footer>NOVA V3 · Honest diagnostics. No fake hardware writes.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));}));
+['ld','rd'].forEach(id=>$(id).addEventListener('input',()=>$(id+'v').textContent=$(id).value+'%'));
+['l2','r2'].forEach(id=>$(id).addEventListener('change',()=>$(id+'pill').textContent='Profilwert: '+$(id).selectedOptions[0].text));
+function getProfile(){return {name:$('profilename').value||'NOVA Profile',l2:$('l2').value,r2:$('r2').value,leftDeadzone:+$('ld').value,rightDeadzone:+$('rd').value,curve:$('curve').value,updated:new Date().toLocaleString('de-DE')}}
+function applyProfile(p){$('l2').value=p.l2||'short';$('r2').value=p.r2||'short';$('ld').value=p.leftDeadzone??8;$('rd').value=p.rightDeadzone??8;$('curve').value=p.curve||'linear';$('profilename').value=p.name||'NOVA Profile';$('ld').dispatchEvent(new Event('input'));$('rd').dispatchEvent(new Event('input'));['l2','r2'].forEach(id=>$(id).dispatchEvent(new Event('change')))}
+function profiles(){try{return JSON.parse(localStorage.getItem('novaV3Profiles')||'[]')}catch(e){return []}}
+function renderProfiles(){let ps=profiles();$('profilelist').innerHTML='';if(!ps.length){$('profilelist').textContent='Noch keine Profile gespeichert.';return}ps.forEach((p,i)=>{let d=document.createElement('div');d.className='row';let s=document.createElement('span');s.textContent=p.name+' · '+p.updated;let b=document.createElement('button');b.className='secondary';b.textContent='Laden';b.onclick=()=>applyProfile(p);d.append(s,b);$('profilelist').append(d)})}
+$('save').onclick=()=>{let ps=profiles(),p=getProfile();ps.unshift(p);localStorage.setItem('novaV3Profiles',JSON.stringify(ps.slice(0,20)));$('savestatus').textContent='Profil lokal in Safari gespeichert. Keine Hardware-Einstellungen übertragen.';renderProfiles()};
+$('reset').onclick=()=>applyProfile({name:'Fortnite Competitive',l2:'short',r2:'short',leftDeadzone:8,rightDeadzone:8,curve:'linear'});
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(profiles(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nova-controller-profiles.json';a.click();URL.revokeObjectURL(a.href)};
+renderProfiles();
+let gpIndex=null,raf=null;
+function poll(){let pads=navigator.getGamepads?navigator.getGamepads():[],gp=gpIndex!==null?pads[gpIndex]:null;if(!gp&&pads)gp=Array.from(pads).find(x=>x&&x.connected);if(gp){gpIndex=gp.index;$('gamepadstatus').textContent='Erkannt: '+gp.id;$('connectedstat').textContent='ONLINE';$('axisstat').textContent=gp.axes.length;let ax=gp.axes;[['leftdot',ax[0]||0,ax[1]||0],['rightdot',ax[2]||0,ax[3]||0]].forEach(([id,x,y])=>{let dot=$(id);dot.style.left=(50+x*45)+'%';dot.style.top=(50+y*45)+'%'});$('leftval').textContent='X '+(ax[0]||0).toFixed(2)+' · Y '+(ax[1]||0).toFixed(2);$('rightval').textContent='X '+(ax[2]||0).toFixed(2)+' · Y '+(ax[3]||0).toFixed(2);let pressed=gp.buttons.map((b,i)=>({b,i})).filter(x=>x.b.pressed||x.b.value>.5);$('buttoncount').textContent=pressed.length+' aktiv';$('activestat').textContent=pressed.length;$('buttonstatus').textContent=pressed.length?'Aktiv: '+pressed.map(x=>'B'+x.i).join(', '):'Keine Taste gedrückt.';let keys=$('keys');keys.innerHTML='';gp.buttons.forEach((b,i)=>{let el=document.createElement('div');el.className='key'+(b.pressed||b.value>.5?' on':'');el.textContent='B'+i+(b.value>.05?' · '+b.value.toFixed(1):'');keys.append(el)})}else{$('connectedstat').textContent='OFFLINE';$('activestat').textContent='0';$('axisstat').textContent='0';$('buttoncount').textContent='0 aktiv'}raf=requestAnimationFrame(poll)}
+$('connect').onclick=()=>{if(!navigator.getGamepads){$('gamepadstatus').textContent='Gamepad API ist in diesem Browser nicht verfügbar.';return}let pads=Array.from(navigator.getGamepads());let gp=pads.find(x=>x&&x.connected);if(gp){gpIndex=gp.index;$('gamepadstatus').textContent='Erkannt: '+gp.id}else{$('gamepadstatus').textContent='Noch kein Gamepad erkannt. Falls möglich, Controller per USB verbinden und eine Taste drücken.'}if(!raf)poll()};
+$('stop').onclick=()=>{if(raf)cancelAnimationFrame(raf);raf=null;gpIndex=null;$('gamepadstatus').textContent='Prüfung gestoppt.';$('connectedstat').textContent='OFFLINE'};
+window.addEventListener('gamepadconnected',e=>{gpIndex=e.gamepad.index;$('gamepadstatus').textContent='Verbunden: '+e.gamepad.id;if(!raf)poll()});
+window.addEventListener('gamepaddisconnected',()=>{$('gamepadstatus').textContent='Controller getrennt.';$('connectedstat').textContent='OFFLINE'});
+</script>
+</body></html>
